@@ -36,7 +36,6 @@ docker-machine ip
 ```
 docker-machine start
 eval $(docker-machine env)
-docker run -d -p 9090:9090 ashwin153/beaker ./pants run beaker-core/src/main/scala:server
 ```
 
 [1]: https://www.pantsbuild.org/
