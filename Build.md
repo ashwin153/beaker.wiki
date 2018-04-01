@@ -40,7 +40,7 @@ docker-machine ip
 
 3. Start the Docker machine.
 
-```
+```bash
 docker-machine start
 eval $(docker-machine env)
 ```
