@@ -5,8 +5,8 @@ information about bootstrapping and using the build system. Build artifacts are 
 
 # Pants
 ```
-./pants compile beaker-core/src/main/scala
-./pants run beaker-core/src/main/scala:server /path/to/application.conf
+./pants compile beaker-client/src/main/scala
+./pants run beaker-server/src/main/scala:bin
 ```
 
 # Docker
