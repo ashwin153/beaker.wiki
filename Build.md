@@ -12,26 +12,33 @@ information about bootstrapping and using the build system. Build artifacts are 
 # Docker
 1. Install Docker and VirtualBox.
 
-```
-brew cask install virtualbox
-brew install docker docker-machine
+```bash
+os="$(uname -s)"
+case "${os}" in
+    Linux*  ) sudo apt-get install virtualbox
+              curl -L https://github.com/docker/machine/releases/download/v0.14.0/docker-machine-`uname -s`-`uname -m` >/tmp/docker-machine && \
+              sudo install /tmp/docker-machine /usr/local/bin/docker-machine
+              ;;
+    Darwin* ) brew install caskroom/cask/brew-cask
+              brew cask install virtualbox
+              brew install docker docker-machine
+              ;;
+    *       ) echo "\e[31mUnsupported operating system ${os}.\e[39m"
+              exit 1
+              ;;
+esac
 ```
 
-2. Construct a Docker machine.
+2. Construct a Docker machine with a [bridged network adapter][5]. 
 
-```
+```bash
 docker-machine create --driver virtualbox default
-```
-
-3. Add a [bridged network adapter][5] to the virtual machine. 
-
-```
 docker-machine stop
 VBoxManage modifyvm “default” –nic3 bridged –bridgeadapter3 en0
 docker-machine ip
 ```
 
-4. Start the Docker machine, and run a server.
+3. Start the Docker machine.
 
 ```
 docker-machine start
