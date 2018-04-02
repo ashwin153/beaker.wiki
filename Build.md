@@ -15,7 +15,8 @@ information about bootstrapping and using the build system. Build artifacts are 
 ```bash
 os="$(uname -s)"
 case "${os}" in
-    Linux*  ) sudo apt-get install virtualbox
+    Linux*  ) sudo apt-get update
+              sudo apt-get install virtualbox
               curl -L https://github.com/docker/machine/releases/download/v0.14.0/docker-machine-`uname -s`-`uname -m` >/tmp/docker-machine && \
               sudo install /tmp/docker-machine /usr/local/bin/docker-machine
               ;;
@@ -35,7 +36,6 @@ esac
 docker-machine create --driver virtualbox default
 docker-machine stop
 VBoxManage modifyvm “default” –nic3 bridged –bridgeadapter3 en0
-docker-machine ip
 ```
 
 3. Start the Docker machine.
