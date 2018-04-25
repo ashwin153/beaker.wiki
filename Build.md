@@ -3,50 +3,22 @@ automatically initialize itself the first time that it is used. Refer to the [Pa
 information about bootstrapping and using the build system. Build artifacts are published to 
 [Sonatype Nexus][3] and are synced to [Maven Central][4].
 
-# Pants
-```
-./pants compile beaker-client/src/main/scala
-./pants run beaker-server/src/main/scala:bin
-```
-
-# Docker
-1. Install Docker and VirtualBox.
-
 ```bash
-os="$(uname -s)"
-case "${os}" in
-    Linux*  ) sudo apt-get update
-              sudo apt-get install virtualbox
-              curl -L https://github.com/docker/machine/releases/download/v0.14.0/docker-machine-`uname -s`-`uname -m` >/tmp/docker-machine && \
-              sudo install /tmp/docker-machine /usr/local/bin/docker-machine
-              ;;
-    Darwin* ) brew install caskroom/cask/brew-cask
-              brew cask install virtualbox
-              brew install docker docker-machine
-              ;;
-    *       ) echo "\e[31mUnsupported operating system ${os}.\e[39m"
-              exit 1
-              ;;
-esac
-```
+#!/bin/bash
+####################################################################################################
+#                                    Install Pants Dependencies                                    #
+#              https://github.com/pantsbuild/pants/blob/master/README.md#requirements              #
+####################################################################################################
+sudo apt update && sudo apt -y install curl build-essential python python-dev openjdk-8-jdk git
 
-2. Construct a Docker machine with a [bridged network adapter][5]. 
-
-```bash
-docker-machine create --driver virtualbox default
-docker-machine stop
-VBoxManage modifyvm “default” –nic3 bridged –bridgeadapter3 en0
-```
-
-3. Start the Docker machine.
-
-```bash
-docker-machine start
-eval $(docker-machine env)
+####################################################################################################
+#                                            Build Beaker                                          #
+#                                https://github.com/ashwin153/beaker                               #
+####################################################################################################
+git clone https://github.com/ashwin153/beaker && cd beaker/ && ./pants compile ::
 ```
 
 [1]: https://www.pantsbuild.org/
 [2]: https://www.pantsbuild.org/first_tutorial.html
 [3]: https://oss.sonatype.org/index.html#nexus-search;quick%7Ecom.madavan
 [4]: https://mvnrepository.com/artifact/com.madavan
-[5]: https://github.com/docker/machine/issues/1491#issuecomment-166996422
