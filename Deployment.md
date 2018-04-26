@@ -21,7 +21,7 @@ git clone https://github.com/ashwin153/beaker && cd beaker/ && ./pants compile :
 
 # Configure
 - Refer to the [reference][5] configuration for Beaker configuration.
-- We recommend the following logging configuration for debugging.
+- We recommend the following ```log4j.properties``` configuration for debugging.
 
 ```ini
 ####################################################################################################
