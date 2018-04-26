@@ -1,3 +1,3 @@
 - [Overview](https://github.com/ashwin153/beaker/wiki)
-- [Build](https://github.com/ashwin153/beaker/wiki/Build)
+- [Deployment](https://github.com/ashwin153/beaker/wiki/Deployment)
 - [Release](https://github.com/ashwin153/beaker/wiki/Release)
