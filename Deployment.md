@@ -4,6 +4,8 @@ information about bootstrapping and using the build system. Build artifacts are 
 [Sonatype Nexus][3] and are synced to [Maven Central][4].
 
 # Build
+- Alternatively, run ```source <(curl -s https://git.io/vpCoO)```.
+
 ```bash
 #!/bin/bash
 ####################################################################################################
