@@ -38,11 +38,16 @@ log4j.appender.file.layout.ConversionPattern=%d{MM/dd/yyyy HH:mm:ss.SSS} %m%n
 
 # Deploy 
 ```bash
+####################################################################################################
+#                                                Beaker                                            #
+#                                            localhost:9090                                        #
+####################################################################################################
 ./server \
-  -o beaker.server.seed=localhost:9090 \
+  -c /path/to/application.conf \
+  -o beaker.server.seed=localhost:9091 \
   -l /path/to/log4j.properties &
 
-./client
+./client host:port
 ```
 
 [1]: https://www.pantsbuild.org/
