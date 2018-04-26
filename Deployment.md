@@ -20,31 +20,28 @@ git clone https://github.com/ashwin153/beaker && cd beaker/ && ./pants compile :
 ```
 
 # Configure
-```bash
-####################################################################################################
-#                                          Default Logging                                         #
-#                                               2>&1                                               #
-####################################################################################################
-log4j.rootLogger=INFO, stdout
-log4j.appender.stdout=org.apache.log4j.ConsoleAppender
-log4j.appender.stdout.Target=System.out
-log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
-log4j.appender.stdout.layout.ConversionPattern=%d{yyyy-MM-dd'T'HH:mm:ss.SSS} %-5p [%c] - %m%n
+- Refer to the [reference][5] configuration for Beaker configuration.
+- We recommend the following logging configuration for debugging.
 
+```ini
 ####################################################################################################
-#                                           Beaker Logging                                         #
+#                                            Debug Logging                                         #
 #                                    /home/ubuntu/logs/beaker.log                                  #
 ####################################################################################################
 log4j.logger.beaker.server=DEBUG, file
+log4j.additivity.beaker.server=false
 log4j.appender.file=org.apache.log4j.FileAppender
 log4j.appender.file.File=/home/ubuntu/logs/beaker.log
 log4j.appender.file.layout=org.apache.log4j.PatternLayout
-log4j.appender.file.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n
+log4j.appender.file.layout.ConversionPattern=%d{MM/dd/yyyy HH:mm:ss.SSS} %m%n
 ```
 
-# Deploy
+# Deploy 
 ```bash
-./server -o beaker.server.seed=localhost:9090 -l /path/to/log4j.properties &
+./server \
+  -o beaker.server.seed=localhost:9090 \
+  -l /path/to/log4j.properties &
+
 ./client
 ```
 
@@ -52,3 +49,4 @@ log4j.appender.file.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:
 [2]: https://www.pantsbuild.org/first_tutorial.html
 [3]: https://oss.sonatype.org/index.html#nexus-search;quick%7Ecom.madavan
 [4]: https://mvnrepository.com/artifact/com.madavan
+[5]: https://github.com/ashwin153/beaker/blob/master/beaker-server/src/main/resources/reference.conf
