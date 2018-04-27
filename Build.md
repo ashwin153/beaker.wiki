@@ -9,7 +9,7 @@ information about bootstrapping and using the build system. Build artifacts are 
 #                                    Install Pants Dependencies                                    #
 #              https://github.com/pantsbuild/pants/blob/master/README.md#requirements              #
 ####################################################################################################
-sudo apt update && sudo apt -y install curl build-essential python python-dev openjdk-8-jdk git
+sudo apt update && sudo apt -y install curl build-essential python python-dev openjdk-8-jdk git bc
 
 ####################################################################################################
 #                                            Build Beaker                                          #
